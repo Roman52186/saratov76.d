@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ученые Саратовской области</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header styles */
+        .header {
+            background: linear-gradient(135deg, #1a3c5a 0%, #2c5c7a 100%);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%231a3c5a" width="100" height="100"/><path fill="%232c5c7a" d="M0,0 L100,0 L100,100 Z"/></svg>');
+            opacity: 0.15;
+            z-index: 0;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Стили для логотипа */
+        .header-logo {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 80px;
+            height: auto;
+            z-index: 10;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .header-logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .header h1 {
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            font-weight: 300;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto 25px;
+        }
+        
+        .region-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            backdrop-filter: blur(5px);
+            margin-top: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Map container */
+        .map-container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .map-container h2 {
+            color: #1a3c5a;
+            margin-bottom: 25px;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .map-image {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border: 5px solid white;
+            transition: transform 0.5s ease;
+        }
+        
+        .map-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .map-caption {
+            margin-top: 15px;
+            color: #666;
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+        
+        /* Scientists grid */
+        .scientists-section {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+        }
+        
+        .scientists-section h2 {
+            color: #1a3c5a;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .scientists-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .scientist-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .scientist-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #1a3c5a, #2c5c7a);
+        }
+        
+        .scientist-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .scientist-icon {
+            font-size: 3.5rem;
+            color: #2c5c7a;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+        
+        .scientist-card:hover .scientist-icon {
+            transform: scale(1.1);
+        }
+        
+        .scientist-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1a3c5a;
+            margin-bottom: 10px;
+        }
+        
+        .scientist-field {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .scientist-years {
+            font-size: 0.9rem;
+            color: #888;
+            font-style: italic;
+        }
+        
+        /* Different colors for cards */
+        .scientist-card:nth-child(2)::before {
+            background: linear-gradient(90deg, #2d5a27, #3e7a34);
+        }
+        
+        .scientist-card:nth-child(2) .scientist-icon {
+            color: #3e7a34;
+        }
+        
+        .scientist-card:nth-child(3)::before {
+            background: linear-gradient(90deg, #5d4037, #8d6e63);
+        }
+        
+        .scientist-card:nth-child(3) .scientist-icon {
+            color: #8d6e63;
+        }
+        
+        .scientist-card:nth-child(4)::before {
+            background: linear-gradient(90deg, #4a6b3a, #6b8c5a);
+        }
+        
+        .scientist-card:nth-child(4) .scientist-icon {
+            color: #6b8c5a;
+        }
+        
+        .scientist-card:nth-child(5)::before {
+            background: linear-gradient(90deg, #2c3e50, #4a6491);
+        }
+        
+        .scientist-card:nth-child(5) .scientist-icon {
+            color: #4a6491;
+        }
+        
+        .scientist-card:nth-child(6)::before {
+            background: linear-gradient(90deg, #5a1e42, #8a2c5e);
+        }
+        
+        .scientist-card:nth-child(6) .scientist-icon {
+            color: #8a2c5e;
+        }
+        
+        .scientist-card:nth-child(7)::before {
+            background: linear-gradient(90deg, #8b0000, #b22222);
+        }
+        
+        .scientist-card:nth-child(7) .scientist-icon {
+            color: #b22222;
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1a3c5a 0%, #2c5c7a 100%);
+            padding: 30px;
+            border-radius: 20px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .footer p {
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-link {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+        
+        /* Для мобильных устройств - адаптация логотипа */
+        @media (max-width: 768px) {
+            .header-logo {
+                width: 60px;
+                top: 15px;
+                right: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .scientists-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .scientists-section, .map-container {
+                padding: 25px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-logo {
+                width: 50px;
+                top: 10px;
+                right: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .scientists-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header, .map-container, .scientists-section, .footer {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <!-- ЛОГОТИП В ПРАВОМ ВЕРХНЕМ УГЛУ -->
+                <img src="Pervye_logotip_tsvetnoy_Montazhnaya_oblast_1_kopia.png" alt="Логотип" class="header-logo">
+                
+                <h1><i class="fas fa-graduation-cap"></i> Ученые Саратовской области</h1>
+                <p class="subtitle">Знаменитые исследователи, изобретатели и научные деятели, чьи имена прославили Саратовский край</p>
+                <div class="region-badge">
+                    <i class="fas fa-map-marker-alt"></i> Саратовская область - родина выдающихся умов России
+                </div>
+            </div>
+        </header>
+        
+        <!-- Map Section -->
+        <section class="map-container">
+            <h2><i class="fas fa-map"></i> Саратовская область</h2>
+            <div id="map-container">
+                <img src="87fhvhdz.jpg" id="map-image" class="map-image" alt="Карта Саратовской области" usemap="#citymap">
+                <p class="map-caption">Исторический регион, давший миру множество выдающихся ученых и изобретателей</p>
+            </div>
+        </section>
+        
+        <!-- Scientists Grid -->
+        <section class="scientists-section">
+            <h2><i class="fas fa-users"></i> Выдающиеся ученые</h2>
+            <p style="text-align: center; margin-bottom: 30px; color: #666; font-size: 1.1rem;">Нажмите на интересующую вас личность для получения подробной информации</p>
+            
+            <div class="scientists-grid">
+                <a href="page1.html" class="scientist-card">
+                    <div class="scientist-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <div class="scientist-name">Фёдор Абрамович Блинов</div>
+                    <div class="scientist-field">Механик-самоучка, изобретатель</div>
+                    <div class="scientist-years">1831-1902</div>
+                </a>
+                
+                <a href="page2.html" class="scientist-card">
+                    <div class="scientist-icon">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <div class="scientist-name">Николай Николаевич Семёнов</div>
+                    <div class="scientist-field">Физико-химик, Нобелевский лауреат</div>
+                    <div class="scientist-years">1896-1986</div>
+                </a>
+                
+                <a href="page3.html" class="scientist-card">
+                    <div class="scientist-icon">
+                        <i class="fas fa-tint-slash"></i>
+                    </div>
+                    <div class="scientist-name">Николай Максимович Тулайков</div>
+                    <div class="scientist-field">Агроном и почвовед</div>
+                    <div class="scientist-years">Академик АН СССР</div>
+                </a>
+                
+                <a href="page4.html" class="scientist-card">
+                    <div class="scientist-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="scientist-name">Алексей Павлович Шехурдин</div>
+                    <div class="scientist-field">Учёный-селекционер</div>
+                    <div class="scientist-years">Доктор сельскохозяйственных наук</div>
+                </a>
+                
+                <a href="page5.html" class="scientist-card">
+                    <div class="scientist-icon">
+                        <i class="fas fa-globe-europe"></i>
+                    </div>
+                    <div class="scientist-name">Порфирий Иванович Бахметьев</div>
+                    <div class="scientist-field">Физик, геофизик и биолог</div>
+                    <div class="scientist-years">1860-1913</div>
+                </a>
+                
+                <a href="page6.html" class="scientist-card">
+                    <div class="scientist-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="scientist-name">Василий Иванович Разумовский</div>
+                    <div class="scientist-field">Хирург, основатель университетов</div>
+                    <div class="scientist-years">Ректор трёх университетов</div>
+                </a>
+                
+                <a href="page7.html" class="scientist-card">
+                    <div class="scientist-icon">
+                        <i class="fas fa-medkit"></i>
+                    </div>
+                    <div class="scientist-name">Сергей Романович Миротворцев</div>
+                    <div class="scientist-field">Хирург, академик, участник 5 войн</div>
+                    <div class="scientist-years">Академик АМН СССР</div>
+                </a>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            
+            <p>Проект посвящен выдающимся научным деятелям, связанным с Саратовским краем</p>
+            
+        </footer>
+    </div>
+
+    <script>
+        // Анимация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Анимация появления карточек ученых
+            const scientistCards = document.querySelectorAll('.scientist-card');
+            scientistCards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+                
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+            
+            // Анимация для заголовка
+            const headerTitle = document.querySelector('.header h1');
+            headerTitle.style.opacity = '0';
+            headerTitle.style.transform = 'translateY(-20px)';
+            headerTitle.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            
+            setTimeout(() => {
+                headerTitle.style.opacity = '1';
+                headerTitle.style.transform = 'translateY(0)';
+            }, 300);
+            
+            // Анимация для подзаголовка
+            const subtitle = document.querySelector('.subtitle');
+            subtitle.style.opacity = '0';
+            subtitle.style.transform = 'translateY(20px)';
+            subtitle.style.transition = 'opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s';
+            
+            setTimeout(() => {
+                subtitle.style.opacity = '1';
+                subtitle.style.transform = 'translateY(0)';
+            }, 600);
+            
+            // Анимация для значка региона
+            const regionBadge = document.querySelector('.region-badge');
+            regionBadge.style.opacity = '0';
+            regionBadge.style.transform = 'scale(0.8)';
+            regionBadge.style.transition = 'opacity 0.8s ease 0.6s, transform 0.8s ease 0.6s';
+            
+            setTimeout(() => {
+                regionBadge.style.opacity = '1';
+                regionBadge.style.transform = 'scale(1)';
+            }, 900);
+            
+            // Анимация для логотипа
+            const logo = document.querySelector('.header-logo');
+            if (logo) {
+                logo.style.opacity = '0';
+                logo.style.transform = 'translateX(20px) scale(0.8)';
+                logo.style.transition = 'opacity 0.8s ease 0.4s, transform 0.8s ease 0.4s';
+                
+                setTimeout(() => {
+                    logo.style.opacity = '1';
+                    logo.style.transform = 'translateX(0) scale(1)';
+                }, 700);
+            }
+            
+            // Добавляем эффект при наведении на карту
+            const mapImage = document.getElementById('map-image');
+            if (mapImage) {
+                mapImage.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.05)';
+                });
+                
+                mapImage.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1.02)';
+                });
+            }
+            
+            // Добавляем интерактивность для карточек
+            scientistCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    const icon = this.querySelector('.scientist-icon i');
+                    if (icon) {
+                        icon.style.transform = 'scale(1.2) rotate(5deg)';
+                    }
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    const icon = this.querySelector('.scientist-icon i');
+                    if (icon) {
+                        icon.style.transform = 'scale(1.1) rotate(0deg)';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

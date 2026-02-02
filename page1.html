@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Фёдор Абрамович Блинов - русский механик-самоучка</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            background-image: linear-gradient(to bottom, #f0f4f8, #e0e7f0);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #1a3c5a 0%, #2c5c7a 100%);
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%231a3c5a" width="100" height="100"/><path fill="%232c5c7a" d="M0,0 L100,0 L100,100 Z"/></svg>');
+            opacity: 0.2;
+            z-index: 0;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            font-weight: 300;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .image-container {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+        
+        .main-image {
+            width: 100%;
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            position: relative;
+            background: linear-gradient(135deg, #1a3c5a 0%, #2c5c7a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-direction: column;
+        }
+        
+        .image-placeholder {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .image-placeholder i {
+            font-size: 8rem;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+        
+        .image-placeholder h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 15px;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            text-align: center;
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+        
+        .text-container {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .bio-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+        
+        .bio-section h2 {
+            color: #1a3c5a;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eaeaea;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .bio-section h2 i {
+            color: #2c5c7a;
+        }
+        
+        .timeline {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .timeline h2 {
+            color: #1a3c5a;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eaeaea;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .timeline h2 i {
+            color: #2c5c7a;
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 25px;
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #2c5c7a;
+        }
+        
+        .timeline-item::after {
+            content: "";
+            position: absolute;
+            left: 5px;
+            top: 25px;
+            width: 2px;
+            height: calc(100% + 10px);
+            background: #e0e0e0;
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        .year {
+            font-weight: bold;
+            color: #1a3c5a;
+            min-width: 100px;
+            font-size: 1.1rem;
+        }
+        
+        .event {
+            flex: 1;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            background: #1a3c5a;
+            color: white;
+            border-radius: 15px;
+            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .source {
+            font-style: italic;
+            opacity: 0.8;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .content {
+                flex-direction: column;
+            }
+            
+            .bio-section, .timeline {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Фёдор Абрамович Блинов</h1>
+            <p class="subtitle">Русский механик-самоучка, предприниматель (заводчик). По одной из версий, изобретатель первого в мире трактора на гусеничном ходу.</p>
+        </header>
+        
+        <div class="content">
+            <div class="image-container">
+                <div class="main-image">
+                    <div class="image-placeholder">
+                        <img src="блинов.jpg" alt="Фёдор Абрамович Блинов" style="width: 100%; height: 300px; object-fit: cover; border-radius: 10px;">
+                        <h3>Фёдор Абрамович Блинов</h3>
+                        <p>1831 - 1902</p>
+                        <p>Изобретатель первого гусеничного трактора</p>
+                    </div>
+                   
+                </div>
+            </div>
+            
+            <div class="text-container">
+                <div class="bio-section">
+                    <h2><i class="fas fa-user"></i> Биография</h2>
+                    <p>Родился 25 июля 1831 года в деревне Никольское Вольского уезда Саратовской губернии (ныне — в Вольском районе Саратовской области) в семье кузнеца.</p>
+                    <p>Во второй половине 1840-х годов во время засухи получил от помещика «отпускную» и работал бурлаком.</p>
+                    <p>В 1850 году устроился на пароход (буксир) «Геркулес» кочегаром.</p>
+                    <p>С 1881 года Блинов начал строительство «самохода» на гусеничном ходу, который был построен через 7 лет, в 1888 году.</p>
+                    <p>Умер 24 июня 1902 года в Балаково (Николаевский уезд, Самарская губерния).</p>
+                </div>
+                
+                <div class="timeline">
+                    <h2><i class="fas fa-history"></i> Хронология жизни</h2>
+                    
+                    <div class="timeline-item">
+                        <div class="year">1831</div>
+                        <div class="event">Родился в деревне Никольское Саратовской губернии в семье кузнеца.</div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="year">1840-е</div>
+                        <div class="event">Во время засухи получил от помещика «отпускную» и работал бурлаком.</div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="year">1850</div>
+                        <div class="event">Устроился на пароход (буксир) «Геркулес» кочегаром.</div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="year">1881</div>
+                        <div class="event">Начал строительство «самохода» на гусеничном ходу.</div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="year">1888</div>
+                        <div class="event">Завершил строительство первого в мире гусеничного трактора.</div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="year">1902</div>
+                        <div class="event">Умер в Балаково (Николаевский уезд, Самарская губерния).</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        
+    </div>
+
+    <script>
+        // Добавляем небольшой эффект для временной шкалы при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            
+            timelineItems.forEach((item, index) => {
+                // Задержка для анимации появления
+                setTimeout(() => {
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                }, index * 200);
+                
+                // Начальные стили для анимации
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+                item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+            
+            // Простой эффект для изображения
+            const image = document.querySelector('.main-image');
+            image.style.transform = 'scale(1)';
+            image.style.opacity = '1';
+            image.style.transition = 'transform 0.8s ease, opacity 0.8s ease';
+            
+            // Начальные стили
+            image.style.transform = 'scale(0.95)';
+            image.style.opacity = '0.8';
+        });
+    </script>
+</body>
+</html>
